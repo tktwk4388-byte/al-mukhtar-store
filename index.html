@@ -3,152 +3,263 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Al-Mukhtar Store</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#fff;color:#222;font-family:Arial}
-header{text-align:center;padding:18px;background:white}
-header h1{color:#d71920}
-.page{display:none;padding:18px 15px 100px}
-#home{display:block}
-.card{border:1px solid #eee;border-radius:16px;padding:18px;margin:14px 0;text-align:center;box-shadow:0 2px 8px #eee}
-button{background:#d71920;color:white;border:0;border-radius:9px;padding:12px 17px;cursor:pointer}
-input,select{width:100%;padding:13px;margin:9px 0;border:1px solid #ddd;border-radius:9px}
-.game{width:125px;height:125px;border-radius:50%;object-fit:cover;border:3px solid #d71920}
-.games{display:flex;justify-content:space-around;gap:12px;flex-wrap:wrap}
-.gamebox{cursor:pointer;text-align:center}
-nav{position:fixed;bottom:0;right:0;left:0;background:white;border-top:1px solid #ddd;display:flex;justify-content:space-around;padding:10px 2px}
-nav button{background:white;color:#555;font-size:12px;padding:8px 4px}
-nav button.active{color:#d71920;font-weight:bold}
-nav span{display:block;font-size:21px}
-.small{font-size:12px;color:#777}
+body{margin:0;background:#fff;color:#222;font-family:Arial,sans-serif;padding-bottom:78px}
+header{background:#fff;padding:18px;text-align:center;border-bottom:1px solid #eee}
+header h2{margin:0;color:#d71920;font-size:24px}
+header p{margin:7px 0 0;color:#777;font-size:13px}
+.page{display:none;padding:18px;max-width:600px;margin:auto}
+.page.active{display:block}
+h3{margin-top:8px}
+.games{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:20px}
+.game{border:1px solid #eee;border-radius:16px;padding:14px;text-align:center;cursor:pointer;box-shadow:0 2px 8px #0000000b}
+.game img{width:105px;height:105px;border-radius:50%;object-fit:cover;background:#eee}
+.game strong{display:block;margin-top:10px}
+button{border:0;background:#d71920;color:white;padding:12px 17px;border-radius:9px;font-size:15px;cursor:pointer}
+button.secondary{background:#555}
+button.light{background:#eee;color:#222}
+input,select{width:100%;padding:13px;margin:7px 0 14px;border:1px solid #ddd;border-radius:9px;font-size:15px}
+label{font-size:14px;font-weight:bold}
+.bottom{position:fixed;bottom:0;right:0;left:0;background:#fff;border-top:1px solid #ddd;display:flex;justify-content:space-around;padding:10px 3px;z-index:5}
+.bottom button{background:white;color:#555;padding:7px 5px;font-size:12px;flex:1;border-radius:0}
+.bottom button.active{color:#d71920;font-weight:bold}
+.bottom span{display:block;font-size:20px;margin-bottom:4px}
+.package{border:1px solid #eee;border-radius:12px;padding:13px;margin:10px 0;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.package button{padding:9px 13px}
+.card{border:1px solid #eee;border-radius:12px;padding:15px;margin:12px 0}
+.muted{color:#777;font-size:13px}
+hr{border:0;border-top:1px solid #eee;margin:18px 0}
+.status{color:#d71920;font-weight:bold}
 </style>
 </head>
 <body>
+
 <header>
-<h1>Al-Mukhtar Store</h1>
-<p>متجر شحن الألعاب الإلكترونية</p>
+<h2>Al-Mukhtar Store</h2>
+<p>متجرك لشحن PUBG Mobile و Free Fire</p>
 </header>
 
-<section id="home" class="page">
-<h2>الرئيسية</h2>
+<section id="home" class="page active">
+<h3>أهلاً بك في متجر المختار</h3>
+<p class="muted">اختر لعبتك واطلب الشحن بسهولة.</p>
 <div class="games">
-<div class="gamebox" onclick="show('pubg')">
-<img class="game" src="https://upload.wikimedia.org/wikipedia/en/thumb/4/44/PlayerUnknown%27s_Battlegrounds_Mobile_icon.png/250px-PlayerUnknown%27s_Battlegrounds_Mobile_icon.png">
-<h3>PUBG MOBILE</h3>
+<div class="game" onclick="openGame('pubg')">
+<img alt="PUBG Mobile" src="https://placehold.co/200x200/292929/ffffff?text=PUBG">
+<strong>PUBG Mobile</strong>
 </div>
-<div class="gamebox" onclick="show('freefire')">
-<img class="game" src="https://upload.wikimedia.org/wikipedia/en/thumb/1/1e/Free_Fire_%28video_game%29.jpg/250px-Free_Fire_%28video_game%29.jpg">
-<h3>FREE FIRE</h3>
+<div class="game" onclick="openGame('freefire')">
+<img alt="Free Fire" src="https://placehold.co/200x200/9b2226/ffffff?text=FREE+FIRE">
+<strong>Free Fire</strong>
 </div>
 </div>
 </section>
 
-<section id="pubg" class="page">
-<h2>PUBG MOBILE - شدات ببجي</h2>
-<div id="pubgPackages"></div>
-<input id="pubgID" placeholder="ID اللاعب">
-<button onclick="buy('PUBG MOBILE','pubgID','pubgPackages')">إرسال طلب الشحن</button>
+<section id="games" class="page">
+<h3>الألعاب</h3>
+<div class="games">
+<div class="game" onclick="openGame('pubg')">
+<img alt="PUBG Mobile" src="https://placehold.co/200x200/292929/ffffff?text=PUBG">
+<strong>PUBG Mobile</strong>
+</div>
+<div class="game" onclick="openGame('freefire')">
+<img alt="Free Fire" src="https://placehold.co/200x200/9b2226/ffffff?text=FREE+FIRE">
+<strong>Free Fire</strong>
+</div>
+</div>
 </section>
 
-<section id="freefire" class="page">
-<h2>FREE FIRE - جواهر</h2>
-<div id="freePackages"></div>
-<input id="freeID" placeholder="ID اللاعب">
-<button onclick="buy('FREE FIRE','freeID','freePackages')">إرسال طلب الشحن</button>
+<section id="packages" class="page">
+<button class="light" onclick="showPage('games')">رجوع للألعاب</button>
+<h3 id="gameTitle">الباقات</h3>
+<div id="packageList"></div>
+</section>
+
+<section id="order" class="page">
+<h3>تأكيد طلب الشحن</h3>
+<div class="card">
+<p id="selectedPackage"></p>
+<label>معرّف اللاعب ID</label>
+<input id="playerId" placeholder="أدخل ID اللاعب">
+<label>اسم اللاعب (اختياري)</label>
+<input id="playerName" placeholder="اسم اللاعب">
+<button onclick="sendOrder()">إرسال طلب الشحن</button>
+</div>
 </section>
 
 <section id="balance" class="page">
-<h2>إضافة رصيد - شام كاش</h2>
+<h3>إضافة رصيد - شام كاش</h3>
 <div class="card">
-<p>معرّف شام كاش</p>
-<div style="display:flex;gap:5px;align-items:center">
-<input readonly value="6978a5872f6f1c80c6a91809579ded8f" id="wallet">
-<button onclick="copyWallet()">نسخ</button>
-</div>
-<input id="amount" placeholder="أدخل المبلغ">
-<select id="currency">
-<option value="USD">دولار USD</option>
-<option value="SYP">ليرة سورية SYP</option>
-</select>
-<input id="transfer" placeholder="رقم الحوالة">
+<p>معرّف شام كاش:</p>
+<strong id="wallet">6978a5872f6f1c80c6a91809579ded8f</strong>
+<button class="light" onclick="copyWallet()">نسخ المعرّف</button>
+<hr>
+<label>المبلغ بالدولار</label>
+<input id="amount" type="number" min="1" placeholder="أدخل المبلغ">
+<label>رقم الحوالة</label>
+<input id="transfer" placeholder="أدخل رقم الحوالة">
 <button onclick="sendBalance()">إرسال طلب للمراجعة</button>
-<p id="balanceMsg"></p>
 </div>
 </section>
 
 <section id="account" class="page">
-<h2>حسابي</h2>
+<h3>حسابي</h3>
 <div class="card">
-<h3>طلباتي</h3>
-<div id="myOrders">لا توجد طلبات</div>
+<button onclick="showPage('myorders')">طلباتي</button>
+<button class="secondary" onclick="showPage('admin')">لوحة الإدارة (تجريبية)</button>
 </div>
 </section>
 
-<section id="admin" class="page">
-<h2>لوحة الإدارة</h2>
-<input type="password" id="adminPass" placeholder="كلمة مرور المدير">
-<button onclick="adminLogin()">دخول</button>
-<div id="adminArea"></div>
+<section id="myorders" class="page">
+<h3>طلباتي</h3>
+<div id="myOrderList"></div>
 </section>
 
-<nav>
-<button class="active" onclick="show('home',this)"><span>⌂</span>الرئيسية</button>
-<button onclick="show('games',this)"><span>🎮</span>الألعاب</button>
-<button onclick="show('balance',this)"><span>💳</span>إضافة رصيد</button>
-<button onclick="show('account',this)"><span>👤</span>حسابي</button>
+<section id="admin" class="page">
+<h3>لوحة الإدارة التجريبية</h3>
+<p class="muted">هذه اللوحة تعرض الطلبات المحفوظة على هذا الجهاز فقط، وليست لوحة إدارة مشتركة بين الزبائن.</p>
+<div class="card">
+<label>سعر الدولار مقابل الليرة السورية</label>
+<input id="rate" type="number" placeholder="مثلاً 12000">
+<button onclick="saveRate()">حفظ سعر الصرف</button>
+</div>
+<div class="card">
+<h4>تعديل أسعار الباقات بالدولار</h4>
+<div id="priceEditor"></div>
+<button onclick="savePrices()">حفظ الأسعار</button>
+</div>
+<h4>طلبات الشحن وإضافة الرصيد</h4>
+<div id="adminOrders"></div>
+</section>
+
+<nav class="bottom">
+<button class="active" onclick="nav('home',this)"><span>⌂</span>الرئيسية</button>
+<button onclick="nav('games',this)"><span>🎮</span>الألعاب</button>
+<button onclick="nav('balance',this)"><span>＋</span>إضافة رصيد</button>
+<button onclick="nav('account',this)"><span>👤</span>حسابي</button>
 </nav>
 
 <script>
-let orders=JSON.parse(localStorage.getItem('mkOrders')||'[]');
-let packages={
-pubg:[["60 UC",1],["325 UC",5],["660 UC",10],["1800 UC",25],["3850 UC",50]],
-free:[["100 جوهرة",1],["310 جوهرة",3],["520 جوهرة",5],["1060 جوهرة",10]]
+const defaultPrices={
+ pubg:[{name:"60 UC",price:1},{name:"325 UC",price:5},{name:"660 UC",price:10},{name:"1800 UC",price:25}],
+ freefire:[{name:"100 جوهرة",price:1},{name:"310 جوهرة",price:3},{name:"520 جوهرة",price:5},{name:"1060 جوهرة",price:10}]
 };
+let prices=JSON.parse(localStorage.getItem("prices")||"null")||defaultPrices;
+let orders=JSON.parse(localStorage.getItem("orders")||"[]");
+let rate=Number(localStorage.getItem("rate")||12000);
+let currentGame="pubg";
+let currentPackage=null;
+
+function showPage(id){
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+ document.getElementById(id).classList.add("active");
+ if(id==="myorders") renderMyOrders();
+ if(id==="admin") renderAdmin();
+}
+function nav(id,btn){
+ showPage(id);
+ document.querySelectorAll(".bottom button").forEach(b=>b.classList.remove("active"));
+ btn.classList.add("active");
+}
+function openGame(game){
+ currentGame=game;
+ document.getElementById("gameTitle").textContent=game==="pubg"?"باقات PUBG Mobile":"باقات Free Fire";
+ renderPackages();
+ showPage("packages");
+}
 function renderPackages(){
-document.getElementById('pubgPackages').innerHTML=packages.pubg.map((p,i)=>`<div class="card"><label><input type="radio" name="pubgPack" value="${i}">${p[0]} - $${p[1]}</label></div>`).join('');
-document.getElementById('freePackages').innerHTML=packages.free.map((p,i)=>`<div class="card"><label><input type="radio" name="freePack" value="${i}">${p[0]} - $${p[1]}</label></div>`).join('');
+ const list=document.getElementById("packageList");
+ list.innerHTML="";
+ prices[currentGame].forEach((p,i)=>{
+  const div=document.createElement("div");
+  div.className="package";
+  const info=document.createElement("div");
+  info.innerHTML="<strong>"+p.name+"</strong><br><span class='muted'>$"+p.price+" | "+(p.price*rate).toLocaleString("en-US")+" ل.س</span>";
+  const btn=document.createElement("button");
+  btn.textContent="اختيار";
+  btn.onclick=()=>choosePackage(i);
+  div.append(info,btn);list.append(div);
+ });
 }
-renderPackages();
-function show(id,btn){
-document.querySelectorAll('.page').forEach(p=>p.style.display='none');
-if(id==='games')id='home';
-document.getElementById(id).style.display='block';
-document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
-if(btn)btn.classList.add('active');
-if(id==='account')renderOrders();
+function choosePackage(i){
+ currentPackage=prices[currentGame][i];
+ document.getElementById("selectedPackage").textContent=
+ (currentGame==="pubg"?"PUBG Mobile":"Free Fire")+" - "+currentPackage.name+" - $"+currentPackage.price;
+ showPage("order");
 }
-function buy(game,inputId,packId){
-let player=document.getElementById(inputId).value.trim();
-let selected=document.querySelector('input[name="'+(game==='PUBG MOBILE'?'pubgPack':'freePack')+'"]:checked');
-if(!player||!selected){alert('أدخل ID واختر الباقة');return}
-let p=game==='PUBG MOBILE'?packages.pubg[selected.value]:packages.free[selected.value];
-orders.push({type:'شحن',game,player,package:p[0],price:p[1],status:'قيد المراجعة'});
-save();
-alert('تم إرسال الطلب للمراجعة');
+function sendOrder(){
+ const id=document.getElementById("playerId").value.trim();
+ if(!id){alert("أدخل ID اللاعب");return}
+ orders.push({type:"شحن لعبة",game:currentGame,package:currentPackage.name,price:currentPackage.price,player:id,name:document.getElementById("playerName").value,status:"قيد المراجعة",date:new Date().toLocaleString("ar")});
+ saveOrders();
+ document.getElementById("playerId").value="";
+ document.getElementById("playerName").value="";
+ alert("تم حفظ الطلب على هذا الجهاز");
+ showPage("myorders");
 }
 function sendBalance(){
-let amount=document.getElementById('amount').value;
-let transfer=document.getElementById('transfer').value.trim();
-if(!amount||!transfer){alert('أدخل المبلغ ورقم الحوالة');return}
-orders.push({type:'إضافة رصيد',amount,currency:document.getElementById('currency').value,transfer,status:'قيد المراجعة'});
-save();
-document.getElementById('balanceMsg').innerText='تم إرسال طلبك للمراجعة';
+ const amount=Number(document.getElementById("amount").value);
+ const transfer=document.getElementById("transfer").value.trim();
+ if(amount<=0||!transfer){alert("أدخل المبلغ ورقم الحوالة");return}
+ orders.push({type:"إضافة رصيد - شام كاش",price:amount,transfer:transfer,status:"قيد المراجعة",date:new Date().toLocaleString("ar")});
+ saveOrders();
+ document.getElementById("amount").value="";
+ document.getElementById("transfer").value="";
+ alert("تم حفظ طلب إضافة الرصيد للمراجعة على هذا الجهاز");
+ showPage("myorders");
 }
-function save(){localStorage.setItem('mkOrders',JSON.stringify(orders));}
-function renderOrders(){
-document.getElementById('myOrders').innerHTML=orders.map(o=>`<div class="card">${o.type} - ${o.game||'شام كاش'}<br>${o.package||o.amount+' '+(o.currency||'')}<br>${o.status}</div>`).join('')||'لا توجد طلبات';
-}
+function saveOrders(){localStorage.setItem("orders",JSON.stringify(orders))}
 function copyWallet(){
-navigator.clipboard.writeText(document.getElementById('wallet').value);
-alert('تم النسخ');
+ const value=document.getElementById("wallet").textContent;
+ if(navigator.clipboard){navigator.clipboard.writeText(value).then(()=>alert("تم نسخ المعرّف"))}
+ else{alert(value)}
 }
-function adminLogin(){
-if(document.getElementById('adminPass').value!=='123456'){alert('كلمة المرور غير صحيحة');return}
-document.getElementById('adminArea').innerHTML=orders.map((o,i)=>`<div class="card">${o.type} - ${o.game||'شام كاش'}<br>${o.player||o.transfer||''}<br>${o.package||o.amount||''}<br>${o.status}<br><button onclick="status(${i},'مقبول')">قبول</button> <button onclick="status(${i},'مرفوض')">رفض</button> <button onclick="status(${i},'مكتمل')">مكتمل</button></div>`).join('')||'لا توجد طلبات';
+function renderMyOrders(){
+ const box=document.getElementById("myOrderList");
+ box.innerHTML=orders.length?"":"<p>لا توجد طلبات حتى الآن.</p>";
+ orders.forEach(o=>{
+  const d=document.createElement("div");d.className="card";
+  d.innerHTML="<strong>"+o.type+"</strong><p>"+(o.game||"") +" "+(o.package||"")+"</p><p>المبلغ: $"+o.price+"</p><p>الحالة: <span class='status'>"+o.status+"</span></p><small>"+o.date+"</small>";
+  box.append(d);
+ });
 }
-function status(i,s){orders[i].status=s;save();adminLogin();}
+function renderAdmin(){
+ document.getElementById("rate").value=rate;
+ const editor=document.getElementById("priceEditor");editor.innerHTML="";
+ ["pubg","freefire"].forEach(game=>{
+  const h=document.createElement("h4");h.textContent=game==="pubg"?"PUBG Mobile":"Free Fire";editor.append(h);
+  prices[game].forEach((p,i)=>{
+   const label=document.createElement("label");label.textContent=p.name+" - السعر بالدولار";
+   const input=document.createElement("input");input.type="number";input.min="0";input.step="0.01";input.value=p.price;input.dataset.game=game;input.dataset.index=i;
+   editor.append(label,input);
+  });
+ });
+ const box=document.getElementById("adminOrders");box.innerHTML=orders.length?"":"<p>لا توجد طلبات.</p>";
+ orders.forEach((o,i)=>{
+  const d=document.createElement("div");d.className="card";
+  const title=document.createElement("strong");title.textContent=o.type;
+  const details=document.createElement("p");details.textContent=(o.game||"")+" "+(o.package||"")+" | المبلغ: $"+o.price+" | الحالة: "+o.status;
+  const transfer=document.createElement("p");transfer.textContent=o.transfer?"رقم الحوالة: "+o.transfer:"ID اللاعب: "+(o.player||"");
+  const select=document.createElement("select");
+  ["قيد المراجعة","قيد التنفيذ","مكتمل","مرفوض"].forEach(s=>{const op=document.createElement("option");op.value=s;op.textContent=s;if(s===o.status)op.selected=true;select.append(op)});
+  select.onchange=()=>{orders[i].status=select.value;saveOrders();renderAdmin()};
+  d.append(title,details,transfer,select);box.append(d);
+ });
+}
+function saveRate(){
+ const n=Number(document.getElementById("rate").value);
+ if(n<=0){alert("أدخل سعر صرف صحيح");return}
+ rate=n;localStorage.setItem("rate",rate);renderAdmin();alert("تم حفظ سعر الصرف");
+}
+function savePrices(){
+ document.querySelectorAll("#priceEditor input").forEach(input=>{
+  prices[input.dataset.game][Number(input.dataset.index)].price=Number(input.value);
+ });
+ localStorage.setItem("prices",JSON.stringify(prices));
+ alert("تم حفظ الأسعار");renderAdmin();
+}
 </script>
 </body>
 </html>
