@@ -1,60 +1,265 @@
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#d71920">
 <title>Al-Mukhtar Store</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#fff;color:#222;font-family:Arial,sans-serif;padding-bottom:78px}
-header{background:#d71920;color:#fff;padding:14px 16px;display:flex;align-items:center;justify-content:space-between}
-header h2{margin:0;font-size:21px}header p{margin:4px 0 0;font-size:12px;color:#ffe5e5}
-.head-actions{display:flex;gap:15px;align-items:center}.head-actions button{background:transparent;color:#fff;padding:5px;font-size:23px}
-.page{display:none;padding:18px;max-width:620px;margin:auto}.page.active{display:block}h3{margin:8px 0 16px}
-button{border:0;background:#d71920;color:#fff;padding:12px 16px;border-radius:9px;font-size:15px;cursor:pointer}
-button.secondary{background:#555}button.light{background:#f1f1f1;color:#222}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:#222;font-family:Arial,sans-serif;padding-bottom:78px}
+header{background:#fff;padding:18px;text-align:center;border-bottom:1px solid #eee}
+header h2{margin:0;color:#d71920;font-size:24px}
+header p{margin:7px 0 0;color:#777;font-size:13px}
+.page{display:none;padding:18px;max-width:600px;margin:auto}
+.page.active{display:block}
+h3{margin-top:8px}
+.games{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:20px}
+.game{border:1px solid #eee;border-radius:16px;padding:14px;text-align:center;cursor:pointer;box-shadow:0 2px 8px #0000000b}
+.game img{width:105px;height:105px;border-radius:50%;object-fit:cover;background:#eee}
+.game strong{display:block;margin-top:10px}
+button{border:0;background:#d71920;color:white;padding:12px 17px;border-radius:9px;font-size:15px;cursor:pointer}
+button.secondary{background:#555}
+button.light{background:#eee;color:#222}
 input,select{width:100%;padding:13px;margin:7px 0 14px;border:1px solid #ddd;border-radius:9px;font-size:15px}
-label{font-size:14px;font-weight:bold}.card{border:1px solid #eee;border-radius:14px;padding:15px;margin:12px 0}
-.muted{color:#777;font-size:13px}.status{color:#d71920;font-weight:bold}
-.bottom{position:fixed;bottom:0;right:0;left:0;background:#fff;border-top:1px solid #ddd;display:flex;justify-content:space-around;padding:8px 3px;z-index:5}
-.bottom button{background:#fff;color:#555;padding:7px 4px;font-size:12px;flex:1;border-radius:0}.bottom button.active{color:#d71920;font-weight:bold}.bottom span{display:block;font-size:20px;margin-bottom:4px}
-.games{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}.game{border:1px solid #eee;border-radius:16px;padding:14px;text-align:center;cursor:pointer;box-shadow:0 2px 8px #0000000b}
-.game img{width:112px;height:112px;border-radius:50%;object-fit:cover;border:3px solid #d71920;display:block;margin:auto;background:#eee}.game strong{display:block;margin-top:10px}
-.package{border:1px solid #eee;border-radius:12px;padding:13px;margin:10px 0;display:flex;justify-content:space-between;align-items:center;gap:8px}.package button{padding:9px 13px}
-.menu{display:none;position:absolute;top:58px;right:10px;background:#fff;color:#222;border:1px solid #eee;box-shadow:0 5px 20px #0002;border-radius:12px;z-index:10;width:220px;padding:8px}
-.menu button{display:block;width:100%;text-align:right;background:#fff;color:#222;border-radius:7px}
-.menu button:hover{background:#f6f6f6}.balance{background:#fff5f5;border:1px solid #ffdada;border-radius:15px;padding:18px;text-align:center}
-.balance strong{font-size:30px;color:#d71920;display:block;margin:8px}
-.currency{display:flex;gap:8px}.currency button{flex:1}.currency .chosen{background:#333}
-.service{display:flex;align-items:center;justify-content:space-between;gap:12px}.service a{color:#d71920;font-weight:bold;text-decoration:none}
-.notice{font-size:13px;color:#666;background:#f7f7f7;padding:12px;border-radius:10px}
+label{font-size:14px;font-weight:bold}
+.bottom{position:fixed;bottom:0;right:0;left:0;background:#fff;border-top:1px solid #ddd;display:flex;justify-content:space-around;padding:10px 3px;z-index:5}
+.bottom button{background:white;color:#555;padding:7px 5px;font-size:12px;flex:1;border-radius:0}
+.bottom button.active{color:#d71920;font-weight:bold}
+.bottom span{display:block;font-size:20px;margin-bottom:4px}
+.package{border:1px solid #eee;border-radius:12px;padding:13px;margin:10px 0;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.package button{padding:9px 13px}
+.card{border:1px solid #eee;border-radius:12px;padding:15px;margin:12px 0}
+.muted{color:#777;font-size:13px}
+hr{border:0;border-top:1px solid #eee;margin:18px 0}
+.status{color:#d71920;font-weight:bold}
 </style>
 </head>
 <body>
+
 <header>
- <div><h2>Al-Mukhtar Store</h2><p>متجرك لشحن الألعاب</p></div>
- <div class="head-actions">
-  <button aria-label="الإشعارات" onclick="showPage('notifications')">♧</button>
-  <button aria-label="القائمة" onclick="toggleMenu()">☰</button>
- </div>
+<h2>Al-Mukhtar Store</h2>
+<p>متجرك لشحن PUBG Mobile و Free Fire</p>
 </header>
-<div id="menu" class="menu">
- <button onclick="showPage('terms');toggleMenu()">الشروط والأحكام</button>
- <button onclick="showPage('guide');toggleMenu()">طريقة استخدام التطبيق</button>
-</div>
 
 <section id="home" class="page active">
- <h3>أهلاً بك في متجر المختار</h3>
- <p class="muted">يسعدنا خدمتك. اختر القسم الذي تريده من الأسفل.</p>
- <div class="card service">
-  <div><strong>خدمة العملاء</strong><p class="muted">تواصل معنا عبر واتساب للمساعدة والاستفسارات.</p></div>
-  <a href="https://wa.me/963945410475" target="_blank" rel="noopener">واتساب ↗</a>
- </div>
- <div class="card"><strong>رقم التواصل</strong><p dir="ltr">+963 945 410 475</p></div>
+<h3>أهلاً بك في متجر المختار</h3>
+<p class="muted">اختر لعبتك واطلب الشحن بسهولة.</p>
+<div class="games">
+<div class="game" onclick="openGame('pubg')">
+<img alt="PUBG Mobile" src="https://placehold.co/200x200/292929/ffffff?text=PUBG">
+<strong>PUBG Mobile</strong>
+</div>
+<div class="game" onclick="openGame('freefire')">
+<img alt="Free Fire" src="https://placehold.co/200x200/9b2226/ffffff?text=FREE+FIRE">
+<strong>Free Fire</strong>
+</div>
+</div>
 </section>
 
 <section id="games" class="page">
- <h3>الألعاب</h3>
- <div class="games">
-  <div class="game" onclick="openGame('pubg')">
-   <img alt="PUBG Mobile" src="data:image/jpeg;base64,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
+<h3>الألعاب</h3>
+<div class="games">
+<div class="game" onclick="openGame('pubg')">
+<img alt="PUBG Mobile" src="https://placehold.co/200x200/292929/ffffff?text=PUBG">
+<strong>PUBG Mobile</strong>
+</div>
+<div class="game" onclick="openGame('freefire')">
+<img alt="Free Fire" src="https://placehold.co/200x200/9b2226/ffffff?text=FREE+FIRE">
+<strong>Free Fire</strong>
+</div>
+</div>
+</section>
+
+<section id="packages" class="page">
+<button class="light" onclick="showPage('games')">رجوع للألعاب</button>
+<h3 id="gameTitle">الباقات</h3>
+<div id="packageList"></div>
+</section>
+
+<section id="order" class="page">
+<h3>تأكيد طلب الشحن</h3>
+<div class="card">
+<p id="selectedPackage"></p>
+<label>معرّف اللاعب ID</label>
+<input id="playerId" placeholder="أدخل ID اللاعب">
+<label>اسم اللاعب (اختياري)</label>
+<input id="playerName" placeholder="اسم اللاعب">
+<button onclick="sendOrder()">إرسال طلب الشحن</button>
+</div>
+</section>
+
+<section id="balance" class="page">
+<h3>إضافة رصيد - شام كاش</h3>
+<div class="card">
+<p>معرّف شام كاش:</p>
+<strong id="wallet">6978a5872f6f1c80c6a91809579ded8f</strong>
+<button class="light" onclick="copyWallet()">نسخ المعرّف</button>
+<hr>
+<label>المبلغ بالدولار</label>
+<input id="amount" type="number" min="1" placeholder="أدخل المبلغ">
+<label>رقم الحوالة</label>
+<input id="transfer" placeholder="أدخل رقم الحوالة">
+<button onclick="sendBalance()">إرسال طلب للمراجعة</button>
+</div>
+</section>
+
+<section id="account" class="page">
+<h3>حسابي</h3>
+<div class="card">
+<button onclick="showPage('myorders')">طلباتي</button>
+<button class="secondary" onclick="showPage('admin')">لوحة الإدارة (تجريبية)</button>
+</div>
+</section>
+
+<section id="myorders" class="page">
+<h3>طلباتي</h3>
+<div id="myOrderList"></div>
+</section>
+
+<section id="admin" class="page">
+<h3>لوحة الإدارة التجريبية</h3>
+<p class="muted">هذه اللوحة تعرض الطلبات المحفوظة على هذا الجهاز فقط، وليست لوحة إدارة مشتركة بين الزبائن.</p>
+<div class="card">
+<label>سعر الدولار مقابل الليرة السورية</label>
+<input id="rate" type="number" placeholder="مثلاً 12000">
+<button onclick="saveRate()">حفظ سعر الصرف</button>
+</div>
+<div class="card">
+<h4>تعديل أسعار الباقات بالدولار</h4>
+<div id="priceEditor"></div>
+<button onclick="savePrices()">حفظ الأسعار</button>
+</div>
+<h4>طلبات الشحن وإضافة الرصيد</h4>
+<div id="adminOrders"></div>
+</section>
+
+<nav class="bottom">
+<button class="active" onclick="nav('home',this)"><span>⌂</span>الرئيسية</button>
+<button onclick="nav('games',this)"><span>🎮</span>الألعاب</button>
+<button onclick="nav('balance',this)"><span>＋</span>إضافة رصيد</button>
+<button onclick="nav('account',this)"><span>👤</span>حسابي</button>
+</nav>
+
+<script>
+const defaultPrices={
+ pubg:[{name:"60 UC",price:1},{name:"325 UC",price:5},{name:"660 UC",price:10},{name:"1800 UC",price:25}],
+ freefire:[{name:"100 جوهرة",price:1},{name:"310 جوهرة",price:3},{name:"520 جوهرة",price:5},{name:"1060 جوهرة",price:10}]
+};
+let prices=JSON.parse(localStorage.getItem("prices")||"null")||defaultPrices;
+let orders=JSON.parse(localStorage.getItem("orders")||"[]");
+let rate=Number(localStorage.getItem("rate")||12000);
+let currentGame="pubg";
+let currentPackage=null;
+
+function showPage(id){
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+ document.getElementById(id).classList.add("active");
+ if(id==="myorders") renderMyOrders();
+ if(id==="admin") renderAdmin();
+}
+function nav(id,btn){
+ showPage(id);
+ document.querySelectorAll(".bottom button").forEach(b=>b.classList.remove("active"));
+ btn.classList.add("active");
+}
+function openGame(game){
+ currentGame=game;
+ document.getElementById("gameTitle").textContent=game==="pubg"?"باقات PUBG Mobile":"باقات Free Fire";
+ renderPackages();
+ showPage("packages");
+}
+function renderPackages(){
+ const list=document.getElementById("packageList");
+ list.innerHTML="";
+ prices[currentGame].forEach((p,i)=>{
+  const div=document.createElement("div");
+  div.className="package";
+  const info=document.createElement("div");
+  info.innerHTML="<strong>"+p.name+"</strong><br><span class='muted'>$"+p.price+" | "+(p.price*rate).toLocaleString("en-US")+" ل.س</span>";
+  const btn=document.createElement("button");
+  btn.textContent="اختيار";
+  btn.onclick=()=>choosePackage(i);
+  div.append(info,btn);list.append(div);
+ });
+}
+function choosePackage(i){
+ currentPackage=prices[currentGame][i];
+ document.getElementById("selectedPackage").textContent=
+ (currentGame==="pubg"?"PUBG Mobile":"Free Fire")+" - "+currentPackage.name+" - $"+currentPackage.price;
+ showPage("order");
+}
+function sendOrder(){
+ const id=document.getElementById("playerId").value.trim();
+ if(!id){alert("أدخل ID اللاعب");return}
+ orders.push({type:"شحن لعبة",game:currentGame,package:currentPackage.name,price:currentPackage.price,player:id,name:document.getElementById("playerName").value,status:"قيد المراجعة",date:new Date().toLocaleString("ar")});
+ saveOrders();
+ document.getElementById("playerId").value="";
+ document.getElementById("playerName").value="";
+ alert("تم حفظ الطلب على هذا الجهاز");
+ showPage("myorders");
+}
+function sendBalance(){
+ const amount=Number(document.getElementById("amount").value);
+ const transfer=document.getElementById("transfer").value.trim();
+ if(amount<=0||!transfer){alert("أدخل المبلغ ورقم الحوالة");return}
+ orders.push({type:"إضافة رصيد - شام كاش",price:amount,transfer:transfer,status:"قيد المراجعة",date:new Date().toLocaleString("ar")});
+ saveOrders();
+ document.getElementById("amount").value="";
+ document.getElementById("transfer").value="";
+ alert("تم حفظ طلب إضافة الرصيد للمراجعة على هذا الجهاز");
+ showPage("myorders");
+}
+function saveOrders(){localStorage.setItem("orders",JSON.stringify(orders))}
+function copyWallet(){
+ const value=document.getElementById("wallet").textContent;
+ if(navigator.clipboard){navigator.clipboard.writeText(value).then(()=>alert("تم نسخ المعرّف"))}
+ else{alert(value)}
+}
+function renderMyOrders(){
+ const box=document.getElementById("myOrderList");
+ box.innerHTML=orders.length?"":"<p>لا توجد طلبات حتى الآن.</p>";
+ orders.forEach(o=>{
+  const d=document.createElement("div");d.className="card";
+  d.innerHTML="<strong>"+o.type+"</strong><p>"+(o.game||"") +" "+(o.package||"")+"</p><p>المبلغ: $"+o.price+"</p><p>الحالة: <span class='status'>"+o.status+"</span></p><small>"+o.date+"</small>";
+  box.append(d);
+ });
+}
+function renderAdmin(){
+ document.getElementById("rate").value=rate;
+ const editor=document.getElementById("priceEditor");editor.innerHTML="";
+ ["pubg","freefire"].forEach(game=>{
+  const h=document.createElement("h4");h.textContent=game==="pubg"?"PUBG Mobile":"Free Fire";editor.append(h);
+  prices[game].forEach((p,i)=>{
+   const label=document.createElement("label");label.textContent=p.name+" - السعر بالدولار";
+   const input=document.createElement("input");input.type="number";input.min="0";input.step="0.01";input.value=p.price;input.dataset.game=game;input.dataset.index=i;
+   editor.append(label,input);
+  });
+ });
+ const box=document.getElementById("adminOrders");box.innerHTML=orders.length?"":"<p>لا توجد طلبات.</p>";
+ orders.forEach((o,i)=>{
+  const d=document.createElement("div");d.className="card";
+  const title=document.createElement("strong");title.textContent=o.type;
+  const details=document.createElement("p");details.textContent=(o.game||"")+" "+(o.package||"")+" | المبلغ: $"+o.price+" | الحالة: "+o.status;
+  const transfer=document.createElement("p");transfer.textContent=o.transfer?"رقم الحوالة: "+o.transfer:"ID اللاعب: "+(o.player||"");
+  const select=document.createElement("select");
+  ["قيد المراجعة","قيد التنفيذ","مكتمل","مرفوض"].forEach(s=>{const op=document.createElement("option");op.value=s;op.textContent=s;if(s===o.status)op.selected=true;select.append(op)});
+  select.onchange=()=>{orders[i].status=select.value;saveOrders();renderAdmin()};
+  d.append(title,details,transfer,select);box.append(d);
+ });
+}
+function saveRate(){
+ const n=Number(document.getElementById("rate").value);
+ if(n<=0){alert("أدخل سعر صرف صحيح");return}
+ rate=n;localStorage.setItem("rate",rate);renderAdmin();alert("تم حفظ سعر الصرف");
+}
+function savePrices(){
+ document.querySelectorAll("#priceEditor input").forEach(input=>{
+  prices[input.dataset.game][Number(input.dataset.index)].price=Number(input.value);
+ });
+ localStorage.setItem("prices",JSON.stringify(prices));
+ alert("تم حفظ الأسعار");renderAdmin();
+}
+</script>
+</body>
+</html>
